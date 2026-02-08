@@ -1,0 +1,171 @@
+:root {
+  color-scheme: light;
+  --bg: #ffeef2;
+  --heart: #ff5d7c;
+  --heart-dark: #e04363;
+  --tape: #f5d6a0;
+  --tape-shadow: rgba(0, 0, 0, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Trebuchet MS", sans-serif;
+  background: radial-gradient(circle at top, #ffffff 0%, var(--bg) 55%, #f7c6d1 100%);
+  display: grid;
+  place-items: center;
+}
+
+.scene {
+  text-align: center;
+  padding: 2rem;
+  display: grid;
+  gap: 1.5rem;
+  justify-items: center;
+}
+
+h1 {
+  font-size: 2rem;
+  color: #a3344c;
+  letter-spacing: 0.08rem;
+}
+
+.heart-wrap {
+  position: relative;
+  width: 220px;
+  height: 200px;
+  cursor: pointer;
+}
+
+.heart {
+  position: absolute;
+  width: 120px;
+  height: 110px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  background: var(--heart);
+  box-shadow: 0 20px 40px rgba(255, 93, 124, 0.35);
+  transition: transform 0.4s ease;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--heart);
+}
+
+.heart::before {
+  top: -60px;
+  left: 0;
+}
+
+.heart::after {
+  left: 60px;
+  top: 0;
+}
+
+.crack {
+  position: absolute;
+  width: 6px;
+  height: 130px;
+  background: linear-gradient(180deg, transparent 0%, #9b1f34 20%, #f7a2b1 70%, transparent 100%);
+  left: 60px;
+  top: -10px;
+  transform: rotate(22deg);
+  opacity: 0.9;
+  transition: opacity 0.4s ease;
+}
+
+.crack-two {
+  left: 45px;
+  top: -5px;
+  height: 120px;
+  transform: rotate(-18deg);
+  opacity: 0.7;
+}
+
+.tape {
+  position: absolute;
+  width: 120px;
+  height: 36px;
+  background: linear-gradient(135deg, #fce4b3 0%, var(--tape) 45%, #e5b970 100%);
+  border-radius: 8px;
+  box-shadow: 0 10px 20px var(--tape-shadow);
+  opacity: 0.65;
+  transition: transform 0.5s ease, opacity 0.4s ease;
+}
+
+.tape::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 6px;
+  border: 2px dashed rgba(132, 93, 32, 0.35);
+}
+
+.tape-one {
+  top: 10px;
+  left: -20px;
+  transform: rotate(-12deg) translateX(-40px);
+}
+
+.tape-two {
+  bottom: 20px;
+  right: -10px;
+  transform: rotate(18deg) translateX(40px);
+}
+
+.tape-three {
+  top: 120px;
+  left: 30px;
+  transform: rotate(-6deg) translateY(40px);
+}
+
+.heart-wrap.taped .tape {
+  opacity: 1;
+}
+
+.heart-wrap.taped .tape-one {
+  transform: rotate(-8deg) translateX(40px);
+}
+
+.heart-wrap.taped .tape-two {
+  transform: rotate(12deg) translateX(-30px);
+}
+
+.heart-wrap.taped .tape-three {
+  transform: rotate(-2deg) translateY(-10px);
+}
+
+.heart-wrap.taped .crack {
+  opacity: 0.15;
+}
+
+.heart-wrap.taped .heart {
+  transform: translate(-50%, -50%) rotate(-45deg) scale(1.02);
+}
+
+.hint {
+  color: #7c2c41;
+  font-size: 1rem;
+}
+
+@media (max-width: 480px) {
+  .heart-wrap {
+    transform: scale(0.9);
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+}
